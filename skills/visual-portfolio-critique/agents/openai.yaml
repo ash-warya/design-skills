@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visual Portfolio Critique"
+  short_description: "Critique design portfolios from visuals and motion"
+  default_prompt: "Use $visual-portfolio-critique to critique this design portfolio from screenshots, scroll-through motion, and level-calibrated hiring criteria."
