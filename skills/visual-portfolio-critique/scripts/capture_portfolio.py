@@ -324,7 +324,7 @@ INVENTORY_JS = r"""
 
   const links = deepAll('a[href]');
   const internal = links.filter(a => { try { return new URL(a.href).host === location.host; } catch (e) { return false; } });
-  const internalPaths = [...new Set(internal.map(a => { try { return new URL(a.href).pathname; } catch (e) { return ''; } }))].slice(0, 40);
+  const internalPaths = [...new Set(internal.map(a => { try { return new URL(a.href).pathname; } catch (e) { return ''; } }))].slice(0, 200);
 
   const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
   const offenders = [];
@@ -721,13 +721,56 @@ def capture_static(browser, url, vp, out, mobile, max_strips):
     return inv, strips
 
 
+CASE_STUDY_PATTERNS = (r"/work/", r"/works/[^/]+", r"/case-stud", r"/casestud", r"/project", r"/portfolio/", r"/projects?/", r"/selected", r"/featured/")
+GENERIC_NAV_NAMES = {"about", "about-me", "contact", "games", "experiments", "apps", "works", "work", "blog", "resume", "cv",
+                     "writing", "articles", "notes", "journal", "play", "lab", "labs", "mentoring", "youtube", "community",
+                     "services", "shop", "store", "press", "links", "now", "uses", "home", "index", "privacy", "terms",
+                     "newsletter", "podcast", "speaking", "testimonials", "design-system", "login", "sign-in", "search"}
+ASSET_EXT = (".pdf", ".zip", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".mp4", ".mov", ".xml", ".txt", ".json", ".ico")
+
+
+def link_priority(path):
+    """Lower sorts first. 0 = explicit case-study URL, 1 = other deep path (2+ segments),
+    2 = single-segment page that is not generic nav, 3 = generic nav/listing page, 9 = skip."""
+    p = (path or "").split("?")[0].split("#")[0].rstrip("/").lower()
+    if not p or p.endswith(ASSET_EXT):
+        return 9
+    segs = [x for x in p.split("/") if x]
+    if not segs:
+        return 9
+    if any(re.search(pat, p + "/") for pat in CASE_STUDY_PATTERNS) and not (len(segs) == 1 and segs[0] in GENERIC_NAV_NAMES):
+        return 0
+    if len(segs) == 1 and segs[0] in GENERIC_NAV_NAMES:
+        return 3
+    if len(segs) >= 2:
+        return 1 if segs[0] not in GENERIC_NAV_NAMES or segs[0] in ("work", "works", "projects", "project", "portfolio") else 3
+    return 2
+
+
+def pick_crawl_links(paths, base_path, n):
+    """Case-study-looking URLs first, then deeper project paths, then other pages, then generic nav pages
+    (fallback only). Stable within a tier so DOM order is preserved."""
+    seen, ranked = set(), []
+    for i, pth in enumerate(paths):
+        key = (pth or "").split("#")[0].rstrip("/") or "/"
+        if key in ("/", "", (base_path or "").rstrip("/")) or key in seen:
+            continue
+        seen.add(key)
+        pr = link_priority(key)
+        if pr == 9:
+            continue
+        ranked.append((pr, i, key))
+    ranked.sort()
+    return [k for _, _, k in ranked[:n]]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("url")
     ap.add_argument("--out", default=None)
     ap.add_argument("--max-strips", type=int, default=16)
     ap.add_argument("--no-video", action="store_true")
-    ap.add_argument("--crawl", type=int, default=0, help="also capture up to N internal pages linked from this page (stills + inventory, no video)")
+    ap.add_argument("--crawl", type=int, default=0, help="also capture up to N internal pages linked from this page, case-study URLs (/work/, /case-study, /project, /portfolio/) first, generic nav pages last (stills + inventory, no video)")
     a = ap.parse_args()
     url = a.url if re.match(r"^https?://", a.url) else "https://" + a.url
     out = Path(a.out or (Path(__file__).resolve().parent / "captures" / slug(url)))
@@ -768,12 +811,9 @@ def main():
     if a.crawl:
         from urllib.parse import urljoin
         base = urlparse(result["desktop"].get("finalUrl") or url)
-        links = []
-        for pth in result["desktop"].get("internalPaths", []):
-            if pth in ("/", "", base.path):
-                continue
-            links.append(urljoin(f"{base.scheme}://{base.netloc}", pth))
-        links = links[: a.crawl]
+        chosen = pick_crawl_links(result["desktop"].get("internalPaths", []), base.path, a.crawl)
+        links = [urljoin(f"{base.scheme}://{base.netloc}", pth) for pth in chosen]
+        result["crawlSelection"] = chosen
         result["subpages"] = {}
         with sync_playwright() as p:
             browser = launch(p)
