@@ -1,6 +1,6 @@
 # Visual-First Design Portfolio Critique Framework
 
-*Draft v1, December 18, 2026. Built for Ashwarya Subhluxmi (Head of Design, Marketplaces at Credit Karma; ADPList Top 50 UX Coach).*
+*Draft v2, December 23, 2026 (v1: December 18, 2026; v2 adds a 1–10 scale, strict visual-craft checks, and crawl link prioritisation). Built for Ashwarya Subhluxmi (Head of Design, Marketplaces at Credit Karma; ADPList Top 50 UX Coach).*
 
 ---
 
@@ -14,7 +14,7 @@ Design is visual, so a portfolio review should start from **what the page looks 
 4. **Score against the level the person is targeting.** Junior, mid, senior, staff/principal and leadership are judged on different things. The same site can be excellent for a senior IC and thin for a director.
 5. **Check for the "AI-coded lookalike" problem.** Many designers now build portfolio sites with AI coding tools or site builders, and the results converge on the same layouts. The test is not "was a tool used?" but "does the site show decisions, craft and custom assets that could only belong to this person?"
 
-The framework ends with a scoring sheet, a report template and a step-by-step workflow. Benchmarks: **John Bai** (bai.framer.website), **uxbyash.com**, and five leadership portfolios featured on Leadership Folios (Ben Roach, Bethany Heck, Buzz Usborne, Joel Califa, Emily Campbell).
+Scores are **out of 10 (1–10 scale)**, and visual craft is judged strictly: decent copy or clean tech hygiene never lifts a score on visuals. The framework ends with a scoring sheet, a report template and a step-by-step workflow. Benchmarks: **John Bai** (bai.framer.website), **uxbyash.com**, and five leadership portfolios featured on Leadership Folios (Ben Roach, Bethany Heck, Buzz Usborne, Joel Califa, Emily Campbell).
 
 ---
 
@@ -39,6 +39,9 @@ Sources: Open Doors Careers, "The 6 Mistakes I Saw Most in 150+ Portfolio Review
 | 13 | **No signal of how they use AI** (2025–26 expectation) | No mention of AI workflow, or AI used only as decoration | Case studies; also the site itself if AI-built |
 | 14 | **Scope and title mismatch** | A "Lead/Staff" title with only execution-level work shown | Case studies vs. claimed level |
 | 15 | **Not following the brief** | Wrong format, missing password, unrelated work | Submission context |
+| 16 | **Gimmick stacking and AI-flavoured decoration** | Glassmorphic cards, floating AI chat orb, shadow/music toggles, tilted Polaroids, gradient blobs, badge pills all at once, with no shared art direction; reads as "no thought put in" | `desktop_atf.png`, `contact_sheet.png`, Section 3.10 |
+| 17 | **Inconsistent shadows, lighting and spacing** | A warm brown halo behind one photo while other cards cast cool grey shadows; heavy, muddy drop shadows colliding; decorative sunbeam or window-blind overlays; a large awkward gap between a heading and its body copy | `desktop_atf.png`, `mobile_atf.png`, strips at 100% |
+| 18 | **Heavy, unoptimised media** | Multi-megabyte animated GIFs where muted looping MP4/WebM or WebP would do; slow load that hurts the first impression | `inventory.json` (`animatedImageFiles[].bytes`) |
 
 Hiring-side positives that recur: 3–5 deep case studies beat many shallow ones; business impact visible quickly; the person's own role stated; real constraints and trade-offs; evidence of shipping.
 
@@ -70,7 +73,24 @@ Years of experience, famous employers and a polished brand are **weak proxies**.
 
 ## 3. Visual and motion craft rubric
 
-Score each line **0–3**: 0 = missing/broken, 1 = weak, 2 = solid, 3 = distinctive. Judge from the images, video and contact sheet first; use `inventory.json` as supporting evidence only.
+Score each line on a **1–10 scale** (half points allowed). Judge from the images, video and contact sheet first; use `inventory.json` as supporting evidence only.
+
+**Per-line anchors**
+
+| Score | Meaning |
+|---|---|
+| 9–10 | Distinctive and coherent. You would recognise it without the name, and nothing on the page fights the rest. |
+| 7–8.5 | Solid, deliberate craft. Minor inconsistencies only. |
+| 5–6.5 | Competent but generic, or good ideas undermined by visible craft flaws (clashing shadows, awkward spacing, stacked gimmicks). |
+| 3–4.5 | Weak. Several visible craft problems, or reads as unconsidered, template or AI-generated. |
+| 1–2.5 | Broken, missing or actively harmful to the impression. |
+
+**Visual-craft anchors (never inflate).** The visual lines are First impression, Typography/layout/spacing, Imagery and custom assets, Motion and interaction, and Originality. Score them from what the pictures show, not from how good the copy, case studies or technical hygiene are.
+- A decent case-study write-up, clean fonts, 0 JS errors, fast load and no overflow **do not raise any visual line**. They are scored in their own lines (Case-study substance, Mobile and technical hygiene).
+- Any one of these visible on the first screen caps that line at **5.5**: clashing shadow hues or directions (Section 3.10), an awkward heading-to-body gap, or three or more uncoordinated decorative flourishes.
+- Two or more of those on the first screen cap **First impression at 4.5**.
+- **Overall guard:** the overall score may not exceed the weighted average of the visual lines plus **1.5**. A site with strong substance and weak visuals lands in the 5–6.9 band, not the 8s.
+- Do not default to the middle. If a reviewer cannot name what is distinctive, the line is 6 or lower.
 
 ### 3.1 First impression (first screen, desktop and mobile)
 - Can a stranger tell **who this is, what they do, and at what level** within ~5 seconds?
@@ -86,11 +106,14 @@ Score each line **0–3**: 0 = missing/broken, 1 = weak, 2 = solid, 3 = distinct
 - Consistent margins, gutters and rhythm across sections.
 - Alignment holds on mobile; no horizontal overflow (`horizontalOverflow`).
 - Density suits the content: not a wall of text, not empty decoration.
+- **Heading-to-body spacing and vertical rhythm:** inspect the desktop and mobile first screens for awkward vertical gaps between the heading, any animated or cycling subline/slot, the body copy and the cards below it. Gaps should follow a visible spacing scale; a heading floating far above its paragraph, or body copy pushed down by an oversized animated slot, is a defect (Section 3.10).
 
 ### 3.4 Imagery and custom assets
 - Are project visuals **sharp, real and specific** (product screens, prototypes, recordings)?
 - Are there **custom-made** illustrations, GIFs, videos or interactions made for this person, or only stock/template art?
 - Animated assets: GIFs/videos that demonstrate the work (inventory: `animatedImageFiles`, `networkMediaTypes`). They should play purposefully and not loop distractingly on reading pages.
+- **Shadow and lighting on imagery:** photos, mockups and cards should share one light direction and shadow hue (Section 3.10).
+- **Media weight:** flag animated GIFs over about 5 MB (over 10 MB is severe) and pages shipping tens of MB of GIFs. Convert to muted, looping, autoplaying MP4/WebM (or animated WebP). Check `animatedImageFiles[].bytes` and `frames` in the inventory.
 
 ### 3.5 Motion and interaction
 Use the scroll videos and `contact_sheet.png`, plus `motion.hero_first_4s` and `motion.scroll_phase` (mean per-frame change; share of frames moving).
@@ -103,10 +126,10 @@ Use the scroll videos and `contact_sheet.png`, plus `motion.hero_first_4s` and `
 ### 3.6 Originality vs. the "AI-coded lookalike" test
 Look for **template fingerprints**: generic gradient hero, centered headline + two buttons, three-column feature cards, bento grids, identical testimonial carousels, default site-builder badges, stock icon sets, the same sans-serif everywhere.
 Then look for **authorship signals**: a custom visual identity, bespoke assets (GIFs, illustrations, photography), an unusual but coherent structure, a personal voice or thesis, interactions designed around the content.
-- Score 3: clearly authored; you would recognise it without the name.
-- Score 2: tool-built but customised with real design decisions.
-- Score 1: mostly template, lightly customised.
-- Score 0: indistinguishable from AI/template output.
+- Score 8.5–10: clearly authored; you would recognise it without the name; decoration is coordinated by one art direction.
+- Score 6.5–8: tool-built but customised with real design decisions; at most one minor tell.
+- Score 4.5–6: mostly template or lightly customised, or authored pieces (custom mascot, personal voice) buried under uncoordinated stacked flourishes (Section 3.10).
+- Score 1–4: indistinguishable from AI/template output, or a pile of default effects with no point of view.
 Note: being built with Framer, Webflow, Lovable or an AI coding tool is **not** itself a negative. John Bai's site is on Framer and uxbyash.com carries a Lovable signal in its inventory; both are distinctive. Judge the output, not the tool.
 
 ### 3.7 Scannability and information design
@@ -122,11 +145,27 @@ Note: being built with Framer, Webflow, Lovable or an AI coding tool is **not** 
 ### 3.9 Technical hygiene
 - Loads without errors (`jsErrors`), images not blank, no placeholder sections, no cookie banner covering content, no broken links, password provided if gated.
 
+### 3.10 Strict visual-craft and AI-gimmick checks
+
+Run these on `desktop_atf.png`, `mobile_atf.png`, the strips and the contact sheet, zoomed to 100%. They feed the visual lines in Section 3 and the lookalike checklist in Section 6.
+
+1. **Shadow and lighting consistency.** Compare every element that casts a shadow (cards, photos, buttons, mascots, device frames).
+   - Do shadow **hues** match? Flag a warm brown halo behind one photo while other cards cast neutral or cool grey shadows.
+   - Do shadow **directions** and **blur radii** match? Flag mixed offsets, or one element lit from the left and another from below.
+   - Are shadows heavy, muddy or colliding across neighbouring cards or text?
+   - Are there decorative overlays such as sunbeams, diagonal light, window-blind shadows or a "shadows" toggle that add noise without supporting the content?
+   - Rule of thumb: one light source, one shadow hue family, a short list of elevation levels.
+2. **Heading-to-body spacing and vertical rhythm.** Measure the gap between the heading, any animated or cycling subline/slot, the body text and the first cards, on desktop and mobile. Flag gaps visibly larger than the other gaps on the page, headings detached from their paragraphs, and animated slots that reserve empty space.
+3. **Stacked AI-generated visual flourishes.** Count the decorative devices on the first screen: glassmorphic cards, floating AI chat orbs, decorative shadow or music toggles, tilted Polaroids or sticker photos, gradient blobs or blurs, badge pills, walking mascots, cursor effects. One or two coordinated devices can be authored. Three or more without a shared art direction read as "no thought put in" and are penalised in First impression, Imagery and Originality.
+4. **Technical hygiene does not rescue weak visual judgment.** 0 JS errors, a clean font stack, a fast load and no overflow are baseline expectations. Score them only in Mobile and technical hygiene.
+5. **Media bloat.** Flag animated GIFs over about 5 MB (severe above 10 MB) and recommend muted looping MP4/WebM. Note the total weight of animated images.
+6. **Floating UI collisions.** Check that fixed elements (chat orbs, toggles, cookie bars) do not overlap content on the mobile first screen.
+
 ---
 
 ## 4. Content and substance rubric (from the strips and crawled pages)
 
-Score 0–3 each.
+Score 1–10 each, using the same anchors as Section 3. Substance can be strong while visuals are weak; score them independently.
 
 1. **Positioning:** clear role, level and focus; a thesis sentence for senior+ and leaders.
 2. **Curation:** 3–5 strong case studies; nothing "coming soon".
@@ -218,13 +257,23 @@ Answer yes/no from the captures:
 7. Is there a personal thesis or voice?
 8. Does the motion look like default library presets?
 
-Interpretation: many "yes" answers on 1–4 and "no" on 5–7 suggest a lookalike. Say so constructively: the fix is authorship (custom assets, a point of view, content-specific layout), not avoiding tools.
+9. **Shadow and lighting:** do shadow hues, directions or blur radii differ between elements (for example a brown halo behind a photo but grey card shadows), or are shadows heavy, muddy or colliding? Is there a decorative sunbeam/blind overlay? (Section 3.10)
+10. **Spacing rhythm:** is there an awkward vertical gap between a heading, its animated subline or slot, and the body copy, on desktop or mobile?
+11. **Stacked flourishes:** are three or more uncoordinated devices combined (glassmorphic cards, floating AI orb, shadow/music toggles, tilted Polaroid, gradient blobs, badge pills, mascot) without one art direction?
+12. **Polish by effects:** does the page look "polished by effects" (blurs, glows, glass, toggles) rather than by type, layout, spacing and content-specific visuals?
+13. **Media weight:** are there multi-MB animated GIFs that should be MP4/WebM?
+
+A yes on 9, 10 or 11 caps Originality at 5.5, even when 5–7 are also "yes": authored pieces buried in stacked decoration still read as unconsidered and AI-assisted. Technical hygiene never offsets 9–12.
+
+Interpretation: many "yes" answers on 1–4 and 9–12 and "no" on 5–7 suggest a lookalike. Say so constructively: the fix is authorship (custom assets, a point of view, content-specific layout), not avoiding tools.
 
 ---
 
 ## 7. Scoring sheet
 
-| Area | Weight (IC craft roles) | Weight (Staff/Leadership) | Score 0–3 |
+Score every area **1–10** (half points allowed) using the anchors in Section 3. The overall score is the weighted average, reported as **x.x / 10**.
+
+| Area | Weight (IC craft roles) | Weight (Staff/Leadership) | Score 1–10 |
 |---|---|---|---|
 | First impression | 15% | 15% | |
 | Typography, layout, spacing | 15% | 10% | |
@@ -236,11 +285,27 @@ Interpretation: many "yes" answers on 1–4 and "no" on 5–7 suggest a lookalik
 | Positioning and level fit | 5% | 15% | |
 | Case-study substance (decisions, role, outcome) | 15% | 15% | |
 | Scope, leadership and outcomes | 0% | 10% | |
-| **Total** | 100% | 100% | |
+| **Overall** | 100% | 100% | **x.x / 10** |
 
-Convert: weighted score out of 3 → percentage. Suggested bands: 85%+ standout; 70–84% strong, minor fixes; 50–69% promising, structural fixes; below 50% needs a rebuild of positioning or craft.
+**Calculation:** overall = sum(weight × score). Example (IC weights): 4.5, 4.5, 4.5, 5.5, 4.0, 7.5, 5.5, 5.5, 7.5 gives **5.4 / 10**.
 
-Automatic caps: broken site, missing password, or placeholder/"coming soon" case studies cap the total at 60% until fixed.
+**Score bands**
+
+| Overall | Band | Meaning |
+|---|---|---|
+| 8.5–10.0 | Standout | Distinctive, coherent craft and strong substance. Minimal edits. |
+| 7.0–8.4 | Strong, minor fixes | Solid visuals and substance; a few targeted fixes. |
+| 5.0–6.9 | Promising substance, structural fixes needed | Good thinking, but visual craft or narrative needs structural work. |
+| Below 5.0 | Needs a rebuild | Rebuild visual craft or positioning before applying widely. |
+
+**Never inflate visual craft:**
+- Visual lines (First impression, Typography/layout/spacing, Imagery, Motion, Originality) are scored from the images only. Good copy, good case studies, a clean font stack, 0 JS errors and a fast load do not lift them.
+- Apply the line caps and the overall guard from Section 3 (any one first-screen defect from Section 3.10 caps that line at 5.5; two cap First impression at 4.5; overall may not exceed the weighted visual-line average plus 1.5).
+- When unsure between two scores on a visual line, choose the lower and cite the screenshot.
+
+**Automatic caps:** a broken site, a missing password, or placeholder/"coming soon" case studies cap the overall at **6.0 / 10** until fixed.
+
+**Worked calibration (IC weights, December 2026 recalibration of one senior-IC portfolio):** case-study substance and scannability were genuinely strong (7.5 and 7.5), but the first screen had a warm brown halo behind a tilted Polaroid, heavy diagonal grey card shadows, a sunbeam overlay, a large heading-to-body gap and stacked glass cards, a floating AI orb, toggles and a mascot. Visual lines scored 4.0–5.5 and the overall was **5.4 / 10**, not 7.5. Passing hygiene (0 JS errors, clean font) did not rescue it.
 
 ---
 
@@ -251,22 +316,24 @@ Automatic caps: broken site, missing password, or placeholder/"coming soon" case
    ```bash
    python3 /workspace/portfolio-critique/capture_portfolio.py https://example.com --out /workspace/portfolio-critique/captures --crawl 4
    ```
-   Options: `--no-video` (stills only), `--max-strips N`, `--crawl N` (linked case-study pages, stills + inventory).
+   Options: `--no-video` (stills only), `--max-strips N`, `--crawl N` (up to N linked pages, stills + inventory; case-study URLs such as `/work/`, `/case-stud`, `/project`, `/portfolio/` are picked first, generic nav/listing pages such as `/works`, `/apps`, `/games`, `/experiments`, `/about`, `/blog`, `/resume` only as a fallback; chosen paths are saved as `crawlSelection` in `inventory.json`).
 3. **Five-second test.** Open `desktop_atf.png` and `mobile_atf.png`. Write down what you understood about the person before reading.
 4. **Motion pass.** Watch `scroll_desktop.mp4` and `scroll_mobile.mp4`; scan `contact_sheet.png` for load behaviour, reveals, loops and jank.
 5. **Full-page pass.** Read `desktop_stitched.png` / `mobile_stitched.png` through `strips/`. Note curation, density, case-study framing, metrics.
 6. **Case-study pass.** Review `pages/*/` captures for problem, decisions, role, outcome.
 7. **Inventory pass.** Check `inventory.json` for fonts, media, animated images, overflow, tap targets, errors. Use it to confirm, not to replace, what you saw.
-8. **Lookalike test.** Section 6.
-9. **Score** with Section 7 using the weights for the target level.
-10. **Write the report** (template below): lead with strengths, then the 3–5 highest-impact changes, each tied to a screenshot.
+8. **Strict visual-craft pass.** Section 3.10: shadow hue/direction/blur consistency, heading-to-body spacing on desktop and mobile, count of stacked flourishes, GIF weight.
+9. **Lookalike test.** Section 6 (items 1–13).
+10. **Score** with Section 7 using the weights for the target level, 1–10 per area, then check the caps and the overall guard.
+11. **Write the report** (template below): lead with strengths, then the 3–5 highest-impact changes, each tied to a screenshot.
 
 ### Report template
 ```
 Portfolio: <url>      Target level: <level>      Reviewed: <date>
 
 First impression (5 seconds): <what the first screen communicates>
-Overall score: <x%> (<band>)
+Overall score: <x.x / 10> (<band>)
+Scores by area (1–10): <first impression, type/layout/spacing, imagery, motion, originality, scannability, mobile/hygiene, positioning, substance>
 
 What's working
 - <strength> (evidence: <file>)
@@ -276,7 +343,8 @@ Top changes, in priority order
 2. ...
 
 Level calibration: <does the evidence match the target level? what's missing?>
-Originality: <lookalike test result>
+Originality: <lookalike test result, including shadow/spacing/stacked-flourish findings>
+Visual-craft notes: <shadow consistency, heading-to-body spacing, stacked flourishes, media weight>
 Mobile: <notes>
 
 Benchmarks to look at: John Bai (bai.framer.website) for visual, custom-motion IC portfolios; uxbyash.com for leadership positioning.
@@ -294,4 +362,6 @@ Benchmarks to look at: John Bai (bai.framer.website) for visual, custom-motion I
 - **Hover and click interactions** are not systematically recorded; review manually if interaction design matters.
 - **Motion metrics** are coarse pixel-change measures; they flag where to look, they do not judge quality.
 - **Crawl metadata:** on the crawled Bai subpages the `<title>` read "Expense Automation" for several pages; rely on the visible headings in the screenshots.
+- **Crawl link priority:** `--crawl N` ranks internal links before capturing: case-study patterns first, other deep project paths next, other single pages after, generic nav/listing pages last. The first 200 unique internal paths of the home page are considered. If a site hides case studies behind JavaScript navigation, pass the case-study URLs directly.
+- **GIF weight:** `animatedImageFiles[].bytes` is the size of the downloaded body; use it for the media-bloat check.
 - **Small tap target counts** include inline links and icon buttons; treat as a hint.

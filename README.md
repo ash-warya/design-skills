@@ -7,7 +7,7 @@ Reusable AI skills for design practitioners and teams, maintained by [Ashwarya S
 | Skill | What it helps with |
 |---|---|
 | [UX Roadmapping](skills/ux-roadmapping/SKILL.md) | Build and review outcome-based Now/Next/Future roadmaps, prioritize with evidence, explain tradeoffs and facilitate workshops. |
-| [Visual Portfolio Critique](skills/visual-portfolio-critique/SKILL.md) | Critique a design portfolio from visual screenshots, scroll-through motion, and level-calibrated hiring criteria. |
+| [Visual Portfolio Critique](skills/visual-portfolio-critique/SKILL.md) | Critique a design portfolio from visual screenshots, scroll-through motion, and level-calibrated hiring criteria, with 1–10 scoring and strict visual-craft checks (shadow consistency, spacing rhythm, AI-gimmick stacking, media bloat). |
 
 Each skill is a self-contained folder. You can install only the skills you want.
 
@@ -65,7 +65,7 @@ No personal vault, account connection or original course files are needed. Bring
 ### Visual Portfolio Critique
 
 - Skill instructions and discovery metadata
-- A visual-first critique framework with recruiter red flags, a level-calibration matrix, benchmark teardowns and scoring weights
+- A visual-first critique framework with recruiter red flags, a level-calibration matrix, benchmark teardowns, 1–10 scoring, and strict visual-craft checks (shadow consistency, spacing rhythm, AI-gimmick stacking, media bloat)
 - A capture script for desktop and mobile stills, stitched full-page images, scroll-through video, a motion contact sheet and a visual inventory
 
 Bring a portfolio URL and target role or level. Keep unpublished work and private candidate materials in your approved review environment.
